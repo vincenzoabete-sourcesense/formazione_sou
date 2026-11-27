@@ -104,6 +104,52 @@ laaaa
 baaaaaa
 ```
 
+**7d) TRACCIA** <br>
+
+**Matchare in un file tutte le righe che contengono una delle seguenti parole: apple, pear, orange**
+
+**INPUT**
+
+``` bash
+I like apple and orange
+I dislike pear
+But I like pear juice
+I like also banana and pineapple
+Kiwi
+Mango
+Grape
+Strawberry
+Peach
+```
+
+- Il simbolo | vuol dire "oppure": la riga viene trovata se contiene apple o pear o orange.
+
+**OUTPUT**
+
+``` bash
+I like apple and orange
+I dislike pear
+But I like pear juice
+I like also banana and pineapple
+```
+
+- Trova anche riga con pineapple, perchè apple è incluso
+
+``` egrep -w 'apple|pear|orange' frutta.txt ```
+
+- Inserendo il parametro -w (da word, "parola") trovo il pattern solo come parola intera, non come pezzo di una parola più lunga. Quindi pineapple non potrà essere preso.
+
+**OUTPUT**
+
+``` bash
+I like apple and orange
+I dislike pear
+But I like pear juice
+
+```
+
+
+
 
 
 
