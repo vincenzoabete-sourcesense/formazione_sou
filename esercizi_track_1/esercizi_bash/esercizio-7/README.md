@@ -54,7 +54,7 @@ echo "Ciao $nome!" #Stampo il saluto
 ```
 
 - Il comando egrep prende tutte le righe che iniziano con # e il parametro -v va ad escluderle
-- I commenti sulla stessa riga del codice non vengono considerati, in quanto la riga non inizia con #
+- I commenti sulla stessa riga del codice non vengono eliminati, in quanto la riga non inizia con #
 
 **OUTPUT**
 
