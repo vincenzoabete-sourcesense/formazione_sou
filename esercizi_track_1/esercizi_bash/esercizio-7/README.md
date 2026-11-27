@@ -1,6 +1,6 @@
 # Esercizio 7
 
-7a) TRACCIA <br> 
+**7a) TRACCIA** <br> 
 
 **Matchare sequenze alfabetiche di almeno un carattere, sia maiuscole che minuscole**
 
@@ -30,6 +30,52 @@ alberto
 ALBERTO
 a
 ```
+
+
+**7b) TRACCIA** <br>
+
+**Togliere tutte le righe di commento di uno script Bash matchando le righe che iniziano con '#'**
+
+``` egrep -v '^#' saluto.sh ```
+
+
+**INPUT**
+
+``` bash
+
+#Scrivi uno script che chieda il nome dell'utente e visualizzi un saluto personalizzato.
+
+
+#!/bin/bash
+read -p "Inserisci il nome: " nome
+#Inserisco il nome da tastiera
+echo "Ciao $nome!" #Stampo il saluto
+
+```
+
+- Il comando egrep prende tutte le righe che iniziano con # e il parametro -v va ad escluderle
+- I commenti sulla stessa riga del codice non vengono considerati, in quanto la riga non inizia con #
+
+**OUTPUT**
+
+``` bash
+read -p "Inserisci il nome: " nome
+echo "Ciao $nome!" #Stampo il saluto
+```
+
+```egrep -o '^[^#]+' saluto.sh```
+
+- L’espressione regolare prende qualsiasi carattere tranne # (il ^ dentro le parentesi quadre vuol dire "negazione”), presente almeno una volta (+) partendo dall’inizio della riga (^).
+- Il parametro -o stampa solo la parte trovata e non l’intera riga.
+- In questo modo posso escludere tutti i commenti anche quelli sulla stessa riga del codice.
+
+**OUTPUT**
+
+``` bash
+read -p "Inserisci il nome: " nome
+echo "Ciao $nome!"
+```
+
 
 
 
