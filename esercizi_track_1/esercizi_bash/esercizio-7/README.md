@@ -76,6 +76,35 @@ read -p "Inserisci il nome: " nome
 echo "Ciao $nome!"
 ```
 
+**7c) TRACCIA** <br>
+
+**Matchare in un file le righe che contengono sequenze di 'a' ripetute da 3 a 6 volte**
+
+```egrep 'a{3,6}' a_file.txt```
+
+**INPUT**
+
+``` bash
+banana
+aaaa
+laaaa
+casa
+america
+tatatatatata
+baaaaaa
+```
+
+- Nella regex prendiamo il carattere 'a' ripetuto da {n,m} volte in questo caso da {3,6} volte.
+
+**OUTPUT**
+
+``` bash
+aaaa
+laaaa
+baaaaaa
+```
+
+
 
 
 
