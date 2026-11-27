@@ -20,7 +20,7 @@ a
 ```
 
 - Con questo comando, vado a prendere all’interno del file nomi.txt solo le parole che presentano lettere maiuscole o minuscole escludendo tutti i termini non alfabetici
-- L’ancora ^ indica l’inizio della parola e $ la fine della parola (dall’inizio alla fine). Il carattere + vuol dire più occorrenze quindi la sequenza deve avere almeno un carattere, quindi viene escluso spazio vuoto dell'ultima riga
+- L’ancora ^ indica l’inizio della parola e $ la fine della parola (dall’inizio alla fine). Il carattere + vuol dire più occorrenze quindi la sequenza deve avere almeno un carattere, perciò viene escluso spazio vuoto dell'ultima riga
 
 **OUTPUT**
 
