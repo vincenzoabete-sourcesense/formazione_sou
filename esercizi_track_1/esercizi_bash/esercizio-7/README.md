@@ -20,7 +20,7 @@ a
 ```
 
 - Con questo comando, vado a prendere all’interno del file nomi.txt solo le parole che presentano lettere maiuscole o minuscole escludendo tutti i termini non alfabetici
-- L’ancora ^ indica l’inizio della parola e $ la fine della parola (dall’inizio alla fine). Il carattere + vuol dire più occorrenze quindi la sequenza deve avere almeno un carattere, perciò viene escluso spazio vuoto dell'ultima riga
+- L’ancora '^' indica l’inizio della parola e '$' la fine della parola (dall’inizio alla fine). Il carattere '+' vuol dire più occorrenze quindi la sequenza deve avere almeno un carattere, perciò viene escluso spazio vuoto dell'ultima riga
 
 **OUTPUT**
 
@@ -53,8 +53,8 @@ echo "Ciao $nome!" #Stampo il saluto
 
 ```
 
-- Il comando egrep prende tutte le righe che iniziano con # e il parametro -v va ad escluderle
-- I commenti sulla stessa riga del codice non vengono eliminati, in quanto la riga non inizia con #
+- Il comando egrep prende tutte le righe che iniziano con '#' e il parametro '-v' va ad escluderle
+- I commenti sulla stessa riga del codice non vengono eliminati, in quanto la riga non inizia con '#'
 
 **OUTPUT**
 
@@ -65,8 +65,8 @@ echo "Ciao $nome!" #Stampo il saluto
 
 ```egrep -o '^[^#]+' saluto.sh```
 
-- L’espressione regolare prende qualsiasi carattere tranne # (il ^ dentro le parentesi quadre vuol dire "negazione”), presente almeno una volta (+) partendo dall’inizio della riga (^).
-- Il parametro -o stampa solo la parte trovata e non l’intera riga.
+- L’espressione regolare prende qualsiasi carattere tranne '#' (il ^ dentro le parentesi quadre vuol dire "negazione”), presente almeno una volta (+) partendo dall’inizio della riga (^).
+- Il parametro '-o' stampa solo la parte trovata e non l’intera riga.
 - In questo modo posso escludere tutti i commenti anche quelli sulla stessa riga del codice.
 
 **OUTPUT**
@@ -122,7 +122,7 @@ Strawberry
 Peach
 ```
 
-- Il simbolo | vuol dire "oppure": la riga viene trovata se contiene apple o pear o orange.
+- Il simbolo '|' vuol dire "oppure": la riga viene trovata se contiene apple o pear o orange.
 
 **OUTPUT**
 
@@ -137,7 +137,7 @@ I like also banana and pineapple
 
 ``` egrep -w 'apple|pear|orange' frutta.txt ```
 
-- Inserendo il parametro -w (da word, "parola") trovo il pattern solo come parola intera, non come pezzo di una parola più lunga. Quindi pineapple non potrà essere preso.
+- Inserendo il parametro '-w' (da word, "parola") trovo il pattern solo come parola intera, non come pezzo di una parola più lunga. Quindi pineapple non potrà essere preso.
 
 **OUTPUT**
 
