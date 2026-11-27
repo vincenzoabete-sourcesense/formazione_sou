@@ -16,7 +16,7 @@ Alberto123
 Ciao Alberto
 .Alberto
 a
- (Qui c’è uno spazio vuoto)
+ 
 ```
 
 - Con questo comando, vado a prendere all’interno del file nomi.txt solo le parole che presentano lettere maiuscole o minuscole escludendo tutti i termini non alfabetici
