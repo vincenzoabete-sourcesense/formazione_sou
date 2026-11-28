@@ -1,14 +1,14 @@
 # Esercizio 6
 
 
-**AWK: Scrivere un programma AWK che prende in input un file .csv e stampa il terzo campo solo se viene matchata la stringa "banana".
-File di input di esempio:
-        apple,banana,strawberry
-        pear,peach,lemon -
-        banana,kiwi,orange.
-Output desiderato:
-        strawberry
-        orange**
+**AWK: Scrivere un programma AWK che prende in input un file .csv e stampa il terzo campo solo se viene matchata la stringa "banana". <br> <br>
+File di input di esempio: <br> <br>
+        apple,banana,strawberry <br>
+        pear,peach,lemon <br>
+        banana,kiwi,orange. <br> <br>
+Output desiderato: <br> <br>
+        strawberry <br>
+        orange** 
 
 
 
