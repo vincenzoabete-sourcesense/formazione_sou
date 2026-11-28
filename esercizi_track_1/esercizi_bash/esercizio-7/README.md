@@ -108,6 +108,8 @@ baaaaaa
 
 **Matchare in un file tutte le righe che contengono una delle seguenti parole: apple, pear, orange**
 
+``` egrep 'apple|pear|orange' frutta.txt ```
+
 **INPUT**
 
 ``` bash
