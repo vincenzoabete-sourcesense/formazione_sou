@@ -10,6 +10,7 @@
 
 ```bash
 Il mio indirizzo è 192.168.20.4 - sto provando a pingare il mailserver $\color{red}{\textsf{10.0.0.1}}$ passando per il proxy 172.16.0.5. Il mio indirizzo pubblico è 51.34.2.28
+```
 
 
 - La seconda regex ```172(\.(1[6-9]|2[0-9]|3[0-1]))(\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])){2}``` considera fisso il primo ottetto con il numero 172, il secondo ottetto prende gli intervalli 16-19,20-29,30-31 e i quattro intervalli come prima per terzo e quarto ottetto.
