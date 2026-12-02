@@ -13,6 +13,7 @@
 [vincenzo@localhost ~]$ grep -E '10(\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])){3}' private_addresses.sh
 Il mio indirizzo è 192.168.20.4 - sto provando a pingare il mailserver 10.0.0.1 passando per il proxy 172.16.0.5. Il mio indirizzo pubblico è 51.34.2.28
 ```
+$\texttt{Il mio indirizzo è 192.168.20.4 - sto provando a pingare il mailserver }{\color{red}\texttt{10.0.0.1}}\texttt{ passando per il proxy 172.16.0.5. Il mio indirizzo pubblico è 51.34.2.28}$
 
 - **La seconda regex** considera fisso il primo ottetto con il numero 172, per il secondo ottetto prende gli intervalli 16-19, 20-29, 30-31 e i quattro intervalli come prima per terzo e quarto ottetto.
 - Indirizzi privati considerati dalla seconda regex da **172.16.0.0 a 172.31.255.255**
