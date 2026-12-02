@@ -87,7 +87,7 @@ Il mio indirizzo è <b><mark>192.168.20.4</mark></b> - sto provando a pingare il
 
 # Regex con lookaround
 
-- La seguente regex ```(?<![0-9])(10(\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9]))|172(\.(1[6-9]|2[0-9]|3[0-1]))|192(\.168))(\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])){2}(?![0-9])``` permette di escludere falsi positivi del tipo **192.168.1.1896** e **210.0.0.1** mediante l'utilizzo di lookbehind e lookahead negativi, messi all'inizio e alla fine del pattern.
+La seguente regex ```(?<![0-9])(10(\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9]))|172(\.(1[6-9]|2[0-9]|3[0-1]))|192(\.168))(\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])){2}(?![0-9])``` permette di escludere falsi positivi del tipo **192.168.1.1896** e **210.0.0.1** mediante l'utilizzo di lookbehind e lookahead negativi, messi all'inizio e alla fine del pattern.
 
 ``` bash
 NOTA
