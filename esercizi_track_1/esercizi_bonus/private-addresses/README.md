@@ -20,7 +20,7 @@ Indirizzi privati
 
 <br>
 
-# PRIMA REGEX
+# Prima regex
 
 - **La prima regex** considera gli indirizzi privati da **10.0.0.0 a 10.255.255.255**, prende il numero 10 come parametro fisso e i quattro intervalli da 0 a 255 (0-99, 100-199, 200-249, 250-255) per gli altri tre ottetti, considerando il '.' come carattere iniziale 
 
@@ -37,7 +37,7 @@ Il mio indirizzo è 192.168.20.4 - sto provando a pingare il mailserver <b><mark
 
 <br><br>
 
-# SECONDA REGEX
+# Seconda regex
 - **La seconda regex** considera fisso il primo ottetto con il numero 172, per il secondo ottetto prende gli intervalli (16-19, 20-29, 30-31) e i quattro intervalli, come prima, per terzo e quarto ottetto.
 - Indirizzi privati considerati dalla seconda regex da **172.16.0.0 a 172.31.255.255**
 
@@ -53,7 +53,7 @@ Il mio indirizzo è 192.168.20.4 - sto provando a pingare il mailserver 10.0.0.1
 
 <br><br>
 
-# TERZA REGEX
+# Terza regex
 
 - **La terza regex**  considera indirizzi da **192.168.0.0 a 192.168.255.255**, tiene fissi i numeri 192 e 168 che si ripetono per i primi due ottetti e prende schema da quattro intervalli per gli ultimi due.
 
@@ -69,7 +69,7 @@ Il mio indirizzo è <b><mark>192.168.20.4</mark></b>- sto provando a pingare il 
 
 <br><br>
 
-# REGEX COMPLETA
+# Regex completa
 - **L'ultima regex** considera i 4 intervalli soliti per gli ultimi due ottetti che prendono numeri da 0 a 255, per i primi due ottetti che sono variabili prende in OR le regex dei punti precedenti
 - L' ultima regex considera contemporaneamente tutti gli indirizzi privati
 
@@ -85,7 +85,7 @@ Il mio indirizzo è <b><mark>192.168.20.4</mark></b> - sto provando a pingare il
 
 <br> <br>
 
-# REGEX CON LOOKAROUND
+# Regex con lookaround
 
 - La seguente regex ```(?<![0-9])(10(\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9]))|172(\.(1[6-9]|2[0-9]|3[0-1]))|192(\.168))(\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])){2}(?![0-9])``` permette di escludere falsi positivi del tipo **192.168.1.1896** e **210.0.0.1** mediante l'utilizzo di lookbehind e lookahead negativi, messi all'inizio e alla fine del pattern.
 
