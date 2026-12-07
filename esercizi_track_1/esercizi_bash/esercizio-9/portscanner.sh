@@ -27,7 +27,7 @@ if ! [[ "$START_PORT" =~ ^[0-9]+$ && "$END_PORT" =~ ^[0-9]+$ ]]; then
 fi
 
 #Controlla se l'IP rispetti la regex menzionata, altrimenti errore
-if ! [[ "$IP" =~ ^((25[0-5]|(2[0-4]|1[0-9]|[1-9])?[0-9])\.){3}(25[0-5]|(2[0-4]|1[0-9]|[1-9])?[0-9])$ ]]; then
+if ! [[ "$IP" =~ ^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9]$ ]]; then
     echo "Indirizzo IP non valido"
     exit 1
 fi
