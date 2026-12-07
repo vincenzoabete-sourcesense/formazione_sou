@@ -85,7 +85,15 @@ for (( p=START_PORT; p<=END_PORT; p++ )); do
 done
 ```
 
+# Output finale
 
+``` bash
+./portscanner.sh 192.168.3.112 20 23
+Porta 20 chiusa
+Porta 21 chiusa
+Porta 22 APERTA
+Porta 23 chiusa
+```
     
      
 
