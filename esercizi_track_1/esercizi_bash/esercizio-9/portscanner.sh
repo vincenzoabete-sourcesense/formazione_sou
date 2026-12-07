@@ -32,7 +32,7 @@ if ! [[ "$IP" =~ ^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2
     exit 1
 fi
 
-#Controlla se le porte rispettino il range 1-65535, 16 bit
+# Controlla se le porte rispettino il range 1-65535, 16 bit
 if (( START_PORT < 1 || END_PORT > 65535 )); then
     echo "Le porte devono essere tra 1 e 65535"
     exit 1
