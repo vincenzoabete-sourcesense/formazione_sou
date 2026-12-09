@@ -30,4 +30,4 @@ Viene stampato il valore associato ad ogni chiave, richiamando ogni coppia chiav
 echo "${!address[*]}" 
 ```
 
-```${address[*]}``` dà tutti i valori, in questo caso gli indirizzi, quindi negandolo (!), si ottengono tutte le chiavi ossia la lista dei nomi Charles John Wilma
+```${address[*]}``` dà tutti i valori, in questo caso gli indirizzi, quindi negandolo (!), si ottengono tutte le chiavi ossia la lista dei nomi <br> Charles John Wilma
