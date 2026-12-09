@@ -62,7 +62,7 @@ Long-running process ........ Finished!
 
 # Output 2
 
-Lo script stampa due puntini, poi viene fermato dopo "Control C" e stampa ! finale
+Lo script stampa due puntini, poi viene fermato dopo "Control C" e stampa '!' finale
 
 ``` bash
 ./progress_bar.sh 
