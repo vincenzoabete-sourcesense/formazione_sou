@@ -72,8 +72,8 @@ fi
 2. Viene lanciato il comando nc, passandogli l'indirizzo IP e la porta considerata in quel punto del ciclo, aprendo una connessione TCP verso quella porta
     - ```nc -w 1``` tenta una connessione TCP verso la porta, con un timeout di un secondo: se la connessione non riesce entro quel tempo, il tentativo viene abbandonato
     - ```< /dev/null``` fornisce a **nc** un input vuoto, così si chiude subito dopo la connessione invece di restare in attesa di input da tastiera
-    - ```&> /dev/null``` scarta sia l'output sia i messaggi di errore di nc, così il risultato finale resta pulito
-    - Per ogni porta dell'intervallo, lo script stampa se è APERTA o chiusa, in base al codice di uscita di nc (0 = connessione riuscita)
+    - ```&> /dev/null``` scarta sia l'output sia i messaggi di errore di **nc**, così il risultato finale resta pulito
+    - Per ogni porta dell'intervallo, lo script stampa se è APERTA o chiusa, in base al codice di uscita di **nc** (0 = connessione riuscita)
 
 ``` bash
 for (( p=START_PORT; p<=END_PORT; p++ )); do
