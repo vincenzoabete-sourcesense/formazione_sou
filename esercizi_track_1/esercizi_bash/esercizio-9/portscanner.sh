@@ -4,7 +4,7 @@ IP="$1"
 START_PORT="$2"
 END_PORT="$3"
 
-#Controlla se il primo, secondo e terzo argomento passato allo script non sia vuoto
+# Controlla se il primo, secondo e terzo argomento passato allo script non sia vuoto
 if [ -z "$IP" ]; then
     echo "Primo argomento vuoto"
     exit 1
@@ -20,7 +20,7 @@ if [ -z "$END_PORT" ]; then
     exit 1
 fi
 
-#Controlla se la porta iniziale e finale presentino cifre e non altri caratteri, altrimenti errore
+# Controlla se la porta iniziale e finale presentino cifre e non altri caratteri, altrimenti errore
 if ! [[ "$START_PORT" =~ ^[0-9]+$ && "$END_PORT" =~ ^[0-9]+$ ]]; then
     echo "Devi inserire numeri"
     exit 1
@@ -38,13 +38,13 @@ if (( START_PORT < 1 || END_PORT > 65535 )); then
     exit 1
 fi
 
-#La porta iniziale deve essere minore di quella terminale
+# La porta iniziale deve essere minore di quella terminale
 if (( START_PORT > END_PORT )); then 
     echo "La porta iniziale deve essere minore o uguale alla porta finale"
     exit 1
 fi
 
-#Scansiona le porte in ingresso, una alla volta, lanciando il comando NetCat, conoscendo IP e porta
+# Scansiona le porte in ingresso, una alla volta, lanciando il comando NetCat, conoscendo IP e porta
 for (( p=START_PORT; p<=END_PORT; p++ )); do
     if nc -w 1  "$IP" "$p" < /dev/null &> /dev/null; then
         echo "Porta $p APERTA"
