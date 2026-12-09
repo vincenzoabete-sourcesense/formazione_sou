@@ -25,7 +25,7 @@ Qui viene gestito il caso in cui si termina il processo anticipatamente premendo
 trap "echo !; kill -USR1 $pid; wait $pid"  EXIT
 ```
 
-- Quando si preme (^C) durante l'esecuzione del programma, viene stampato !. Viene inviato segnale USR1 alla barra per fermarla e si aspetta che finisca il processo.
+- Quando si preme (^C) durante l'esecuzione del programma, viene stampato !. Viene inviato segnale USR1 al processo della barra per fermarla e si aspetta che finisca il processo.
 
 
 ``` bash
@@ -62,7 +62,7 @@ Long-running process ........ Finished!
 
 # Output 2
 
-Lo script stampa due puntini, poi viene fermato dopo "Control C"
+Lo script stampa due puntini, poi viene fermato dopo "Control C" e stampa ! finale
 
 ``` bash
 ./progress_bar.sh 
