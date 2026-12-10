@@ -43,7 +43,7 @@ In questo secondo controllo, se la porta iniziale e quella terminale, non presen
 
 ``` bash
 if ! [[ "$START_PORT" =~ ^[0-9]+$ && "$END_PORT" =~ ^[0-9]+$ ]]; then
-    echo "Devi inserire numeri"
+    echo "Devi inserire numeri interi positivi"
     exit 1
 fi
 ```
