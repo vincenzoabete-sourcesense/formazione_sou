@@ -38,7 +38,7 @@ if (( START_PORT < 1 || END_PORT > 65535 )); then
     exit 1
 fi
 
-# La porta iniziale deve essere minore di quella terminale
+# La porta iniziale deve essere minore o uguale di quella terminale
 if (( START_PORT > END_PORT )); then 
     echo "La porta iniziale deve essere minore o uguale alla porta finale"
     exit 1
