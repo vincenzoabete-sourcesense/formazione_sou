@@ -23,7 +23,7 @@ if [ -z "$IP" ]; then
 fi
 ```
 
-** NOTA **
+**NOTA**
 
 ``` bash
 # Controlla che siano stati inseriti esattamente 3 argomenti
@@ -33,7 +33,7 @@ if (( $# != 3 )); then
 fi
 ```
 
-Questo controllo permette di bloccare l'esecuzione dello script nel caso in cui non vengano passati esattamente 3 argomenti.
+Questo controllo permette di bloccare l'esecuzione dello script nel caso in cui non vengano passati esattamente 3 argomenti. <br>
 ```$#``` infatti prende il numero degli argomenti passati allo script
      
 
@@ -110,6 +110,9 @@ Porta 22 APERTA
 Porta 23 chiusa
 ```
 
+**NOTA** 
+
+Per avere un output più pulito, togliere il ramo else in modo da visualizzare solo la porta aperta d'interesse.
 
 
 
