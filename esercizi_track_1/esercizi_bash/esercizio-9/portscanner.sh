@@ -22,7 +22,7 @@ fi
 
 # Controlla se la porta iniziale e finale presentino cifre e non altri caratteri, altrimenti errore
 if ! [[ "$START_PORT" =~ ^[0-9]+$ && "$END_PORT" =~ ^[0-9]+$ ]]; then
-    echo "Devi inserire numeri"
+    echo "Devi inserire numeri interi positivi"
     exit 1
 fi
 
