@@ -22,6 +22,21 @@ if [ -z "$IP" ]; then
     exit 1
 fi
 ```
+
+** NOTA **
+
+``` bash
+# Controlla che siano stati inseriti esattamente 3 argomenti
+if (( $# != 3 )); then
+    echo "Devi inserire esattamente tre parametri validi"
+    exit 1
+fi
+```
+
+Questo controllo permette di bloccare l'esecuzione dello script nel caso in cui non vengano passati esattamente 3 argomenti.
+```$#``` infatti prende il numero degli argomenti passati allo script
+     
+
 # Secondo controllo
 
 In questo secondo controllo, se la porta iniziale e quella terminale, non presentano cifre (una o più), ma altri caratteri, viene notificato di inserirle
@@ -94,8 +109,8 @@ Porta 21 chiusa
 Porta 22 APERTA
 Porta 23 chiusa
 ```
-    
-     
+
+
 
 
 
