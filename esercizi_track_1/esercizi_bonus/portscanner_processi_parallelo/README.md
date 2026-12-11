@@ -39,5 +39,5 @@ done | xargs -P 50 -I {} bash -c '
 - Eseguiamo il ciclo delle porte, una alla volta con incremento, e viene passata la porta in input come argomento ad xargs
 - La porta corrente viene inserito nel segnaposto indicato {}
 - Vengono fatti partire 50 processi in parallelo mediante il parametro -P
-- bash -c '' permette di aprire una shell, eseguendo il codice all'interno degli apici
+- bash -c '<codice>' permette di aprire una shell, eseguendo il codice all'interno degli apici
 - Nella parte finale del codice, vengono passati i parametri per eseguire NetCat. _ = $0, $IP=$1 e {} è il placeholder delle porte 
