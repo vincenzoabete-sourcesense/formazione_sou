@@ -29,7 +29,7 @@ END_PORT="$3"
 
 # Controlla se la porta iniziale e finale presentino cifre e non altri caratteri, altrimenti errore
 if ! [[ "$START_PORT" =~ ^[0-9]+$ && "$END_PORT" =~ ^[0-9]+$ ]]; then
-    echo "Errore: devi inserire porte numeriche"
+    echo "Errore: devi inserire porte con valori interi positivi"
     exit 1
 fi
 
