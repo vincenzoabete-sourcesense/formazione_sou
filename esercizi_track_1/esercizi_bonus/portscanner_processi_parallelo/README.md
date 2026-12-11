@@ -23,7 +23,7 @@ fi
 
 - Nel caso di eventuali dubbi, si può lanciare lo script seguito dai parametri -h, --help e ricevere le informazioni della funzione usage, creando una modalità stile "man"
 
-``` set -uo pipefail ``` -> set u permette di valutare se manca un argomento allo script eseguito, mentre set -u pipefail permette di fare fallire la pipe nel caso in cui uno dei suoi comandi fallisce 
+``` set -uo pipefail ``` -> set u permette di valutare se manca un argomento allo script eseguito, mentre set -o pipefail permette di fare fallire la pipe nel caso in cui uno dei suoi comandi fallisca
 
 ``` bash 
 for (( p=START_PORT; p<=END_PORT; p++ )); do
@@ -38,6 +38,6 @@ done | xargs -P 50 -I {} bash -c '
 
 - Eseguiamo il ciclo delle porte, una alla volta con incremento, e viene passata la porta in input come argomento ad xargs
 - La porta corrente viene inserito nel segnaposto indicato {}
-- Vengo fatti partire 50 processi in parallelo mediante il parametro -P
+- Vengono fatti partire 50 processi in parallelo mediante il parametro -P
 - bash -c '' permette di aprire una shell, eseguendo il codice all'interno degli apici
 - Nella parte finale del codice, vengono passati i parametri per eseguire NetCat. _ = $0, $IP=$1 e {} è il placeholder delle porte 
