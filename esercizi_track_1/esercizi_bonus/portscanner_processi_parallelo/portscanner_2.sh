@@ -53,7 +53,7 @@ fi
 
 # Scansiona le porte in ingresso, una alla volta, lanciando il comando NetCat, conoscendo IP e porta
 for (( p=START_PORT; p<=END_PORT; p++ )); do
-    echo "$p" #stampo la porta corrente 
+    echo "$p" #stampo la porta corrente che diventerà l'input di xargs
 done | xargs -P 50 -I {} bash -c '                  # passo la porta come argomento tramite args e la inserisco nel segnaposto {}, -P esegue 50 processi in parallelo
     if nc -w 1 "$1" "$2" &>/dev/null; then          # viene eseguito il codice bash specificato come stringa
         echo "Porta $2 APERTA"                      # $1 è IP, $2 è porta
