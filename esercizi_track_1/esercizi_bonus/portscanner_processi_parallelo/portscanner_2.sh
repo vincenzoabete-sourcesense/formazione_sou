@@ -20,7 +20,7 @@ if (( $# != 3 )); then
     exit 1
 fi
 
-set -uo pipefail #in caso di errori, avvisa quale parametro manca
+set -uo pipefail #set -u -> in caso di errori, avvisa quale parametro manca; -o pipefail -> la pipe fallisce se uno qualsiasi dei suoi comandi non funziona
 
 # Assegna gli argomenti alle variabili
 IP="$1"
