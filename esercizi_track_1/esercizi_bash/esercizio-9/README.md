@@ -59,6 +59,19 @@ if ! [[ "$IP" =~ ^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2
 fi
 ```
 
+**NOTA**
+
+Se vogliamo inserire un host target valido al posto dell'indirizzo IP (es. debian, debian.localdomain), possiamo utilizzare questa seconda regex che fa un controllo sulle lettere, e considera facoltativo il secondo nome dopo il punto
+
+``` bash
+
+TARGET="$1"
+if ! [[ "$TARGET" =~ ^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$ || "$TARGET" =~ ^([a-zA-Z]+(\.[a-zA-Z]+)?)$  ]]; then
+    echo "Indirizzo IP/Host target non valido"
+    exit 1
+fi
+```
+
 # Quarto controllo
 
 Se le porte non entrano nel range da 1 a 65535 (16 bit - header pacchetto TCP), viene notificato l'errore
