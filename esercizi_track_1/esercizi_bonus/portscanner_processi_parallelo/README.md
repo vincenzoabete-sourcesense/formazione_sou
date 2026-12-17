@@ -40,4 +40,36 @@ done | xargs -P 50 -I {} bash -c '
 - La porta corrente viene inserita nel segnaposto indicato {}
 - Vengono fatti partire 50 processi in parallelo mediante il parametro -P
 - bash -c '<codice>' permette di aprire una shell, eseguendo il codice all'interno degli apici
-- Nella parte finale del codice, vengono passati i parametri per eseguire NetCat. _ = $0, $IP=$1 e {} è il placeholder delle porte 
+- Nella parte finale del codice, vengono passati i parametri per eseguire NetCat. _ = $0, $IP=$1 e {} è il placeholder delle porte
+
+
+# Portscanner_3
+
+In portscanner_3.sh valuto sia IP che Host target, andando a considerare la presenza di lettere nella prima parola e l'eventualità della presenza di altre due parole successive (esempio: debian, debian.localdomain, www.debian.com)
+
+
+
+``` bash 
+if ! [[ "$TARGET" =~ ^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$ || "$TARGET" =~ ^([a-zA-Z]+(\.[a-zA-Z]+){0,2})$  ]]; then
+    echo "Indirizzo IP/Host target non valido"
+    exit 1
+fi
+```
+
+Considero le porte con notazione decimale per avviarle anche con lo zero davanti
+
+``` bash 
+START_PORT=$((10#$START_PORT))
+END_PORT=$((10#$END_PORT))
+```
+
+# Portscanner_4
+
+Considero la seguente regex per prendere come prima cifra 1-9, escludendo qualsiasi zero iniziale e qualsiasi cifra successiva nel momento in cui inserisco le porte come argomenti
+
+``` bash 
+if ! [[ "$START_PORT" =~ ^[1-9][0-9]*$ && "$END_PORT" =~ ^[1-9][0-9]*$ ]]; then
+    echo "Errore: inserisci numeri interi positivi senza zero iniziale"
+    exit 1
+fi
+```
