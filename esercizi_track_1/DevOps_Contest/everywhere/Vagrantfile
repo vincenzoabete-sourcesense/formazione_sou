@@ -1,0 +1,29 @@
+# Oracolo del sistemista - vagrant up, poi vagrant ssh
+
+# Inizio della configurazione: "2" è la versione del formato del Vagrantfile
+Vagrant.configure("2") do |config|
+
+  # Nome con cui Vagrant salva la box (l'immagine del sistema operativo) sul computer
+  config.vm.box     = "ubuntu-jammy"
+
+  # Indirizzo da cui scaricare la box: Ubuntu 22.04 ufficiale di Canonical.
+  # Il link diretto evita di dipendere dal catalogo Vagrant Cloud, che chiude il 31/12/2026
+  config.vm.box_url = "https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64-vagrant.box"
+
+  # Impostazioni specifiche per VirtualBox (il programma che fa girare la VM)
+  config.vm.provider "virtualbox" do |vb|
+
+    # Memoria RAM assegnata alla VM: 1024 MB (1 GB)
+    vb.memory = 1024
+
+    # Numero di processori (core) assegnati alla VM
+    vb.cpus   = 1
+
+  # Fine delle impostazioni di VirtualBox
+  end
+
+  # Provisioning: al primo avvio esegue lo script provision.sh dentro la VM (come root)
+  config.vm.provision "shell", path: "provision.sh"
+
+# Fine della configurazione
+end
