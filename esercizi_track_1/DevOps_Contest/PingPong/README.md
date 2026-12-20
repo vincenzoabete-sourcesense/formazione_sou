@@ -101,3 +101,21 @@ echo "Migrazione NODE 1 -> NODE 2"
 vagrant ssh $NODE1 -c "sudo docker rm -f $CONTAINER" 
 vagrant ssh $NODE2 -c "sudo docker run -d --name $CONTAINER -p 8080:80 $IMAGE" 
 ```
+
+
+
+OUTPUT
+
+``` bash
+AVVIO INIZIALE DEL PRIMO CONTAINER SU NODE1
+2259ffe0493ebbe63fe8d9e9ed9b2a8debc8d75ffec99a60b20e27d8f7b03a28
+Migrazione NODE 1 -> NODE 2
+echo-server
+bb67b31077e7c50556324cd42b530c13d985f9abfc92b9d59243170d3f9a784e
+Migrazione NODE 2 -> NODE 1
+echo-server
+623ed81e5dfd7a6c12a77f4e21fc615a47ba5b0d9e43e211ea4aea9aef1a9eb0
+Migrazione NODE 1 -> NODE 2
+echo-server
+675b072acef6251c78dc32b85deca6c1b284122de4542e2954014dc03ffbd0e7
+```
