@@ -1,6 +1,11 @@
  # Portscanner con  più processi in parallelo 
 
-In questo esercizio bonus, siamo andati a creare una versione più efficiente del portscanner, usando una funzione che ricorda come eseguire lo script correttamente e in particolare, abbiamo eseguito lo stesso script con 50 processi in parallelo.
+**NOTA** 
+
+Questo esercizio bonus sul portscanner rappresenta una versione migliorata e più efficiente del primo portscanner presente nella cartella esercizi_bash -> esercizio-9. <br> Per maggiori dettagli sul funzionamento dello script si rimanda alla suddetta cartella. <br> <br>
+
+
+In questo esercizio bonus, è stata creata una funzione che ricorda come eseguire lo script correttamente e in particolare, abbiamo eseguito lo stesso script con 50 processi in parallelo.
 
 
 ``` bash 
