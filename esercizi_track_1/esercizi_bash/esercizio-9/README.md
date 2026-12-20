@@ -14,16 +14,6 @@ END_PORT="$3"
 
 # Primo controllo
 
-Inizialmente, viene effettuato un controllo sui tre argomenti che non devono essere vuoti, altrimenti viene notificato
-
-``` bash
-if [ -z "$IP" ]; then
-    echo "Primo argomento vuoto"
-    exit 1
-fi
-```
-
-**NOTA**
 
 ``` bash
 # Controlla che siano stati inseriti esattamente 3 argomenti
@@ -59,18 +49,6 @@ if ! [[ "$IP" =~ ^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2
 fi
 ```
 
-**NOTA**
-
-Se vogliamo inserire un host target valido al posto dell'indirizzo IP (es. debian, debian.localdomain), possiamo utilizzare questa seconda regex che fa un controllo sulle lettere, e considera facoltativo il secondo nome dopo il punto
-
-``` bash
-
-TARGET="$1"
-if ! [[ "$TARGET" =~ ^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$ || "$TARGET" =~ ^([a-zA-Z]+(\.[a-zA-Z]+)?)$  ]]; then
-    echo "Indirizzo IP/Host target non valido"
-    exit 1
-fi
-```
 
 # Quarto controllo
 
@@ -101,14 +79,12 @@ fi
     - ```nc -w 1``` tenta una connessione TCP verso la porta, con un timeout di un secondo: se la connessione non riesce entro quel tempo, il tentativo viene abbandonato
     - ```< /dev/null``` fornisce a **nc** un input vuoto, così si chiude subito dopo la connessione invece di restare in attesa di input da tastiera
     - ```&> /dev/null``` scarta sia l'output sia i messaggi di errore di **nc**, così il risultato finale resta pulito
-    - Per ogni porta dell'intervallo, lo script stampa se è APERTA o chiusa, in base al codice di uscita di **nc** (0 = connessione riuscita)
+    - Lo script stampa soltanto le porte aperte, in base al codice di uscita di **nc** (0 = connessione riuscita)
 
 ``` bash
 for (( p=START_PORT; p<=END_PORT; p++ )); do
     if nc -w 1  "$IP" "$p" < /dev/null &> /dev/null; then
         echo "Porta $p APERTA"
-    else
-        echo "Porta $p chiusa"
     fi
 done
 ```
@@ -123,9 +99,7 @@ Porta 22 APERTA
 Porta 23 chiusa
 ```
 
-**NOTA** 
 
-Per avere un output più pulito, togliere il ramo else in modo da visualizzare solo la porta aperta d'interesse.
 
 
 
