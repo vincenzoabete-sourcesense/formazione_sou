@@ -1,43 +1,51 @@
 #!/bin/bash
 
-NODE1="node1" # Creo variabile NODE1 con nome della prima VM
-NODE2="node2" # Creo variabile NODE2 con nome della seconda VM
+# Creo variabile NODE1 con nome della prima VM
+# Creo variabile NODE2 con nome della seconda VM
+NODE1="node1" 
+NODE2="node2" 
 
-IMAGE="ealen/echo-server:latest" # In IMAGE inserisco immagine del container che ha scaricato il provisioner
-CONTAINER="echo-server" # Do un nome al container
-HOST=$(hostname) # Inserisco nella variabile HOST il nodo in esecuzione
+# In IMAGE inserisco immagine del container che ha scaricato il provisioner
+IMAGE="ealen/echo-server:latest" 
+
+# Do un nome al container
+CONTAINER="echo-server" 
 
 # Avvio iniziale su NODE 1
+# Avvio nodo 1 con Vagrant, utilizzo parametro -c per lanciare automaticamente Docker. 
 # docker run -d: il container viene avviato e viene fatto girare in background
-# Viene inserito il nome dato al container 
+# Viene inserito il nome scelto al container 
 # Viene collegata la porta 8080 della VM alla porta 80 del container
 # $IMAGE è l'immagine da usare
-if [ "$HOST" == "$NODE1" ]; then # Se HOST è uguale al primo nodo, fai partire il container
-    sudo docker run -d --name $CONTAINER -p 8080:80 $IMAGE
-fi
 
-# Migrazione continua
+echo "AVVIO INIZIALE DEL PRIMO CONTAINER SU NODE1"
+vagrant ssh $NODE1 -c "sudo docker run -d --name $CONTAINER -p 8080:80 $IMAGE" 
+
+# Migrazione continua, ciclo all'infinito se non terminato
 while true; do
 
-    sleep 60 #aspetta 60 secondi
+    #aspetta 60 secondi
+    sleep 60 
 
-    echo "Migrazione NODE 1 -> NODE 2" # Messaggio output
+    # Messaggio output
+    echo "Migrazione NODE 1 -> NODE 2" 
 
-    if [ "$HOST" == "$NODE1" ]; then # Se HOST è uguale a node1
-        sudo docker rm -f $CONTAINER # Ferma e cancella il container da node 1 
-    elif [ "$HOST" == "$NODE2" ]; then # Se HOST è uguale a node2
-        sudo docker run -d --name $CONTAINER -p 8080:80 $IMAGE # Eseguo il container presente in node2 con lo stesso comando usato prima
-    fi
+    # Ferma e cancella il container da node 1 
+    vagrant ssh $NODE1 -c "sudo docker rm -f $CONTAINER" 
 
-    sleep 60 #Aspetta 60 secondi
+    # Eseguo il container presente in node2 con lo stesso comando usato prima
+    vagrant ssh $NODE2 -c "sudo docker run -d --name $CONTAINER -p 8080:80 $IMAGE" 
 
-    echo "Migrazione NODE 2 -> NODE 1" # Stampa output nuovo 
+    #Aspetta 60 secondi
+    sleep 60 
 
-    if [ "$HOST" == "$NODE2" ]; then # Se HOST è uguale a node2
-        sudo docker rm -f $CONTAINER # Ferma ed elimina container nella seconda VM
-    elif [ "$HOST" == "$NODE1" ]; then # Se HOST è uguale a node1
-        sudo docker run -d --name $CONTAINER -p 8080:80 $IMAGE # Fai ripartire Nodo 1, prima VM con container per ripartire da capo
+    # Stampa output nuovo 
+    echo "Migrazione NODE 2 -> NODE 1" 
 
-    fi
+    # Ferma ed elimina container nella seconda VM
+    vagrant ssh $NODE2 -c "sudo docker rm -f $CONTAINER" 
+
+    # Fai ripartire Nodo 1, prima VM con container per ripartire da capo
+    vagrant ssh $NODE1 -c "sudo docker run -d --name $CONTAINER -p 8080:80 $IMAGE" 
 
 done
