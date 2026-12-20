@@ -1,13 +1,17 @@
 #!/bin/bash
 
-set -e # Se qualche comando fallisce, script non va avanti
+# Se qualche comando fallisce, script non va avanti
+set -e 
 
-apt-get update # Scarica dal repository l'elenco aggiornato dei pacchetti disponibili
-apt-get install -y docker.io #Installa Docker dal repository di Debian, dove il pacchetto si chiama docker.io
+# Scarica dal repository l'elenco aggiornato dei pacchetti disponibili
+apt-get update 
 
-systemctl enable --now docker #Viene abiitato il servizio fin da subito e anche al riavvio
+#Installa Docker dal repository di Debian, dove il pacchetto si chiama docker.io
+apt-get install -y docker.io 
 
+#Viene abiitato il servizio fin da subito e anche al riavvio
+systemctl enable --now docker 
 
-docker pull ealen/echo-server:latest # Viene scaricata l'immagine ealen/echo-server, l'ultima disponibile
+# Viene scaricata l'immagine ealen/echo-server, l'ultima disponibile
+docker pull ealen/echo-server:latest 
 
-chmod +x /home/vagrant/ping_pong.sh # Rendi eseguibile lo script
