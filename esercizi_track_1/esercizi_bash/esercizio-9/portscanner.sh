@@ -4,23 +4,6 @@ IP="$1"
 START_PORT="$2"
 END_PORT="$3"
 
-: <<'COMMENTO'
-# Controlla se il primo, secondo e terzo argomento passato allo script non sia vuoto
-if [ -z "$IP" ]; then
-    echo "Primo argomento vuoto"
-    exit 1
-fi
-
-if [ -z "$START_PORT" ]; then
-    echo "Secondo argomento vuoto"
-    exit 1
-fi
-
-if [ -z "$END_PORT" ]; then
-    echo "Terzo argomento vuoto"
-    exit 1
-fi
-COMMENTO
 
 # Controlla che siano stati inseriti esattamente 3 argomenti
 if (( $# != 3 )); then
@@ -57,8 +40,6 @@ fi
 for (( p=START_PORT; p<=END_PORT; p++ )); do
     if nc -w 1  "$IP" "$p" < /dev/null &> /dev/null; then
         echo "Porta $p APERTA"
-    # else
-       # echo "Porta $p chiusa"
     fi
 done
 
