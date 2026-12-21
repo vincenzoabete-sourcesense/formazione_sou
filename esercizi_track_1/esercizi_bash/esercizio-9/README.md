@@ -79,7 +79,7 @@ fi
 
 # Quarto controllo
 
-In questo quarto controllo, se la porta iniziale e quella finale, non presentano cifre (una o più), ma altri caratteri, viene notificato di inserire numeri interi positivi
+In questo quarto controllo, se la porta iniziale e quella finale, non presentano cifre (una o più), ma altri caratteri, viene notificato di inserire numeri interi positivi <br>
 La seguente regex prende come prima cifra 1-9, escludendo qualsiasi zero iniziale e qualsiasi cifra successiva nel momento in cui inserisco le porte come argomenti. Ottengo messaggio d'errore se proviamo a lanciare porta con zero davanti.
 
 ``` bash 
