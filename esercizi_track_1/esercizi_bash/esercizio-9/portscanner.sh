@@ -9,7 +9,8 @@ set -uo pipefail
 # Funzione che mostra le istruzioni di utilizzo
 usage() {
     echo "Utilizzo: $0 <TARGET> <START_PORT> <END_PORT>"
-    echo "Esempio: $0 192.168.3.112 1 100"
+    echo "Esempio target 1: $0 192.168.3.112 1 100"
+    echo "Esempio target 2: $0 www.debian.com 1 100"
 }
 
 # Informazioni per help
