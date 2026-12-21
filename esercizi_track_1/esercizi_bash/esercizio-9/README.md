@@ -70,9 +70,9 @@ START_PORT=$((10#$START_PORT))
 END_PORT=$((10#$END_PORT))
 ```
 
-** ALTERNATIVA COMMENTATA**
+**ALTERNATIVA COMMENTATA**
 
-Considero la seguente regex per prendere come prima cifra 1-9, escludendo qualsiasi zero iniziale e qualsiasi cifra successiva nel momento in cui inserisco le porte come argomenti
+Considero la seguente regex per prendere come prima cifra 1-9, escludendo qualsiasi zero iniziale e qualsiasi cifra successiva nel momento in cui inserisco le porte come argomenti. Ottengo messaggio d'errore se proviamo a lanciare porta con zero davanti.
 
 ``` bash 
 if ! [[ "$START_PORT" =~ ^[1-9][0-9]*$ && "$END_PORT" =~ ^[1-9][0-9]*$ ]]; then
@@ -105,11 +105,14 @@ fi
 
 # Quinto controllo 
 
-Viene effettuato un ulteriore controllo sull'indirizzo IP, usando la regex dell'esercizio precedente, che considera i quattro ottetti e i quattro intervalli (0-99, 100-199, 200-249, 250-255). Se l'indirizzo non rispetta il pattern, stampa messaggio d'errore
+1. Viene effettuato un controllo sull'indirizzo IP, usando la regex dell'esercizio precedente, che considera i quattro ottetti e i quattro intervalli (0-99, 100-199, 200-249, 250-255). Se l'indirizzo non rispetta il pattern, stampa messaggio d'errore
+2. Viene controllato anche host target, andando a considerare la presenza di lettere nella prima parola e l'eventualità della presenza di altre due parole successive (esempio: debian, debian.localdomain, www.debian.com)
+
 
 ``` bash
-if ! [[ "$TARGET" =~ ^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$ ]]; then
-    echo "Indirizzo IP non valido"
+
+if ! [[ "$TARGET" =~ ^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$ || "$TARGET" =~ ^([a-zA-Z]+(\.[a-zA-Z]+){0,2})$  ]]; then
+    echo "Indirizzo IP/Host target non valido"
     exit 1
 fi
 ```
