@@ -15,11 +15,6 @@ Vagrant.configure("2") do |config|
 
     # Inserisco nome host a VM per riconoscerla
     node1.vm.hostname = "node1" 
-
-    #Inserisco nome Debian-Node1 per non avere nome casuale su VirtualBox
-    node1.vm.provider "virtualbox" do |vb|  
-      vb.name = "Debian-Node1"
-    end
     
     #Chiamo il provisioner, che risulta uno script in shell
     node1.vm.provision "shell", path: "provision.sh" 
@@ -30,10 +25,6 @@ Vagrant.configure("2") do |config|
   config.vm.define "node2" do |node2| 
 
     node2.vm.hostname = "node2"
-
-    node2.vm.provider "virtualbox" do |vb|
-      vb.name = "Debian-Node2"
-    end
 
     node2.vm.provision "shell", path: "provision.sh"
 
