@@ -22,13 +22,13 @@ usage() {
 }
 ```
 
-Nel caso di eventuali dubbi, si può lanciare lo script seguito dai parametri -h, --help e ricevere le informazioni della funzione usage, creando una modalità stile "man"
+Nel caso di eventuali dubbi, si può lanciare lo script seguito dai parametri -h, --help e ricevere le informazioni della funzione usage, creando una modalità stile "man". Nel caso in cui non venga passato nessun argomento, effettuo comunque la stampa.
 
 ``` bash 
-# Informazioni per help
-if [[ "$1" == "-h" || "$1" == "--help" ]]; then
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
     echo "Ecco le informazioni da seguire per eseguire lo script"
     usage
+    exit 0
 fi
 ```
 
@@ -46,16 +46,6 @@ fi
 Questo controllo permette di bloccare l'esecuzione dello script nel caso in cui non vengano passati esattamente 3 argomenti. <br>
 ```$#``` infatti prende il numero degli argomenti passati allo script
 
----
-
-Abbiamo tre argomenti da passare allo script ossia l'indirizzo IP/host target, la prima porta del range e l'ultima porta, assegnando ad ogni variabile in questione la sua corrispettiva variabile posizionale
-
-``` bash
-TARGET="$1"
-START_PORT="$2"
-END_PORT="$3"
-```
-Le variabili START_PORT ed END_PORT verranno assegnate successivamente, quando inizierà il controllo delle porte
 
 # Secondo controllo 
 
@@ -65,7 +55,7 @@ Le variabili START_PORT ed END_PORT verranno assegnate successivamente, quando i
 
 ``` bash
 
-if ! [[ "$TARGET" =~ ^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$ || "$TARGET" =~ ^([a-zA-Z]+(\.[a-zA-Z]+){0,2})$  ]]; then
+if ! [[ "$1" =~ ^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$ || "$1" =~ ^([a-zA-Z]+(\.[a-zA-Z]+){0,2})$ ]]; then
     echo "Indirizzo IP/Host target non valido"
     exit 1
 fi
@@ -80,8 +70,8 @@ Effettuiamo un ping sul TARGET per capire se è raggiungibile o meno, altrimenti
 
 
 ``` bash
-if ! ping -c 1 -W 1 "$TARGET" &>/dev/null; then
-    echo "Errore: il target $TARGET non è raggiungibile"
+if ! ping -c 1 -W 1 "$1" &>/dev/null; then
+    echo "Errore: il target $1 non è raggiungibile"
     exit 1
 fi
 ```
@@ -89,28 +79,11 @@ fi
 
 # Quarto controllo
 
-In questo secondo controllo, se la porta iniziale e quella finale, non presentano cifre (una o più), ma altri caratteri, viene notificato di inserirle
-
-``` bash
-if ! [[ "$START_PORT" =~ ^[0-9]+$ && "$END_PORT" =~ ^[0-9]+$ ]]; then
-    echo "Errore: devi inserire porte con valori interi positivi"
-    exit 1
-fi
-```
-
-Considero le porte con notazione decimale per avviarle anche con lo zero davanti. Bash considera la notazione ottale
+In questo quarto controllo, se la porta iniziale e quella finale, non presentano cifre (una o più), ma altri caratteri, viene notificato di inserire numeri interi positivi
+La seguente regex prende come prima cifra 1-9, escludendo qualsiasi zero iniziale e qualsiasi cifra successiva nel momento in cui inserisco le porte come argomenti. Ottengo messaggio d'errore se proviamo a lanciare porta con zero davanti.
 
 ``` bash 
-START_PORT=$((10#$START_PORT))
-END_PORT=$((10#$END_PORT))
-```
-
-### ALTERNATIVA COMMENTATA
-
-Considero la seguente regex per prendere come prima cifra 1-9, escludendo qualsiasi zero iniziale e qualsiasi cifra successiva nel momento in cui inserisco le porte come argomenti. Ottengo messaggio d'errore se proviamo a lanciare porta con zero davanti.
-
-``` bash 
-if ! [[ "$START_PORT" =~ ^[1-9][0-9]*$ && "$END_PORT" =~ ^[1-9][0-9]*$ ]]; then
+if ! [[ "$2" =~ ^[1-9][0-9]*$ && "$3" =~ ^[1-9][0-9]*$ ]]; then
     echo "Errore: inserisci numeri interi positivi senza zero iniziale"
     exit 1
 fi
@@ -121,7 +94,7 @@ fi
 Se le porte non entrano nel range da 1 a 65535 (16 bit - header pacchetto TCP), viene notificato l'errore
 
 ``` bash
-if (( START_PORT < 1 || END_PORT > 65535 )); then
+if (( $2 < 1 || $3 > 65535)); then
     echo "Errore: le porte devono essere comprese tra 1 e 65535"
     exit 1
 fi
@@ -132,13 +105,20 @@ fi
 Se la porta iniziale è maggiore di quella finale (nel range considerato), viene notificato un errore
 
 ``` bash
-if (( START_PORT > END_PORT )); then 
+if (( $2 > $3 )); then
     echo "Errore: la porta iniziale deve essere minore o uguale alla porta finale"
     exit 1
 fi
 ```
+---
 
+Facciamo un'assegnazione delle variabili prima del ciclo con NetCat
 
+``` bash 
+TARGET=$1
+START_PORT=$2
+END_PORT=$3
+```
 
 # Ciclo con NetCat (Processi in parallelo)
 
