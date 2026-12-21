@@ -52,9 +52,23 @@ TARGET="$1"
 START_PORT="$2"
 END_PORT="$3"
 ```
-La variabile TARGET verrà utilizzata più sotto al momento opportuno, per il controllo degli indirizzi IP
+Le variabili START_PORT ed END_PORT verranno assegnate successivamente, quando inizierà il controllo delle porte
 
-# Secondo controllo
+# Secondo controllo 
+
+1. Viene effettuato un controllo sull'indirizzo IP, usando la regex dell'esercizio precedente, che considera i quattro ottetti e i quattro intervalli (0-99, 100-199, 200-249, 250-255). Se l'indirizzo non rispetta il pattern, stampa messaggio d'errore
+2. Viene controllato anche host target, andando a considerare la presenza di lettere nella prima parola e l'eventualità della presenza di altre due parole successive (esempio: debian, debian.localdomain, www.debian.com)
+
+
+``` bash
+
+if ! [[ "$TARGET" =~ ^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$ || "$TARGET" =~ ^([a-zA-Z]+(\.[a-zA-Z]+){0,2})$  ]]; then
+    echo "Indirizzo IP/Host target non valido"
+    exit 1
+fi
+```
+
+# Terzo controllo
 
 In questo secondo controllo, se la porta iniziale e quella finale, non presentano cifre (una o più), ma altri caratteri, viene notificato di inserirle
 
@@ -83,7 +97,7 @@ if ! [[ "$START_PORT" =~ ^[1-9][0-9]*$ && "$END_PORT" =~ ^[1-9][0-9]*$ ]]; then
 fi
 ```
 
-# Terzo controllo
+# Quarto controllo
 
 Se le porte non entrano nel range da 1 a 65535 (16 bit - header pacchetto TCP), viene notificato l'errore
 
@@ -94,7 +108,7 @@ if (( START_PORT < 1 || END_PORT > 65535 )); then
 fi
 ```
 
-# Quarto controllo
+# Quinto controllo
 
 Se la porta iniziale è maggiore di quella finale (nel range considerato), viene notificato un errore
 
@@ -105,19 +119,7 @@ if (( START_PORT > END_PORT )); then
 fi
 ```
 
-# Quinto controllo 
 
-1. Viene effettuato un controllo sull'indirizzo IP, usando la regex dell'esercizio precedente, che considera i quattro ottetti e i quattro intervalli (0-99, 100-199, 200-249, 250-255). Se l'indirizzo non rispetta il pattern, stampa messaggio d'errore
-2. Viene controllato anche host target, andando a considerare la presenza di lettere nella prima parola e l'eventualità della presenza di altre due parole successive (esempio: debian, debian.localdomain, www.debian.com)
-
-
-``` bash
-
-if ! [[ "$TARGET" =~ ^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$ || "$TARGET" =~ ^([a-zA-Z]+(\.[a-zA-Z]+){0,2})$  ]]; then
-    echo "Indirizzo IP/Host target non valido"
-    exit 1
-fi
-```
 
 # Ciclo con NetCat (Processi in parallelo)
 
