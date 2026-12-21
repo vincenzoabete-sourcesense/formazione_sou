@@ -5,7 +5,7 @@
 PORTSCANNER: Supponiamo di avere 2 VM sul vostro laptop che riescano a "vedersi" lato rete. Scrivere uno script Bash che si comporti come un "port scanner" per capire quali porte TCP sono in ascolto sull'altra VM. E' richiesto di farlo tramite un ciclo che invochi il comando nc (NetCat) e non usando l'apposita feature di tale comando. E' inoltre gradita la customizzazione dell'ip/host target e del range di porte da linea di comando tramite argomenti e relativa sanificazione dell'input. <br> <br>
 
 
-- Lo script utilizza una funzione usage che indica all'utente il modo corretto di lanciare il programma (TARGET, START_PORT, END_PORT)
+Lo script utilizza una funzione usage che indica all'utente il modo corretto di lanciare il programma (TARGET, START_PORT, END_PORT)
 
 ``` bash 
 # Funzione che mostra le istruzioni di utilizzo
@@ -15,7 +15,7 @@ usage() {
 }
 ```
 
-- Nel caso di eventuali dubbi, si può lanciare lo script seguito dai parametri -h, --help e ricevere le informazioni della funzione usage, creando una modalità stile "man"
+Nel caso di eventuali dubbi, si può lanciare lo script seguito dai parametri -h, --help e ricevere le informazioni della funzione usage, creando una modalità stile "man"
 
 ``` bash 
 # Informazioni per help
@@ -52,7 +52,7 @@ TARGET="$1"
 START_PORT="$2"
 END_PORT="$3"
 ```
-- La variabile TARGET verrà utilizzata più sotto al momento opportuno, per il controllo degli indirizzi IP
+La variabile TARGET verrà utilizzata più sotto al momento opportuno, per il controllo degli indirizzi IP
 
 # Secondo controllo
 
@@ -72,7 +72,7 @@ START_PORT=$((10#$START_PORT))
 END_PORT=$((10#$END_PORT))
 ```
 
-**ALTERNATIVA COMMENTATA**
+### ALTERNATIVA COMMENTATA
 
 Considero la seguente regex per prendere come prima cifra 1-9, escludendo qualsiasi zero iniziale e qualsiasi cifra successiva nel momento in cui inserisco le porte come argomenti. Ottengo messaggio d'errore se proviamo a lanciare porta con zero davanti.
 
