@@ -17,16 +17,12 @@ config.vm.provider "virtualbox" do |vb|
 ``` 
 - Viene dichiarato il primo nodo (ossia la prima VM) e lo chiamo node1
 - Viene inserito un nome host alla VM per riconoscerla
-- E’ stato inserito nome Debian-Node1 per non avere nome casuale su VirtualBox
 - E’ stato chiamato il provisioner che risulta uno script in shell
 - Allo stesso modo, viene definito il node2
 
 ``` bash
 config.vm.define "node1" do |node1| 
-    node1.vm.hostname = "node1" 
-    node1.vm.provider "virtualbox" do |vb| 
-      vb.name = "Debian-Node1"
-    end
+    node1.vm.hostname = "node1"
     node1.vm.provision "shell", path: "provision.sh" 
   end
 ``` 
