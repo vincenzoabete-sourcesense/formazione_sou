@@ -5,6 +5,13 @@
 PORTSCANNER: Supponiamo di avere 2 VM sul vostro laptop che riescano a "vedersi" lato rete. Scrivere uno script Bash che si comporti come un "port scanner" per capire quali porte TCP sono in ascolto sull'altra VM. E' richiesto di farlo tramite un ciclo che invochi il comando nc (NetCat) e non usando l'apposita feature di tale comando. E' inoltre gradita la customizzazione dell'ip/host target e del range di porte da linea di comando tramite argomenti e relativa sanificazione dell'input. <br> <br>
 
 
+``` set -uo pipefail ```
+1. set -u permette di valutare se manca un argomento allo script eseguito
+2. set -o pipefail fa fallire la pipe se uno qualsiasi dei suoi comandi non dà codice d'uscita uguale a zero
+
+
+
+
 Lo script utilizza una funzione usage che indica all'utente il modo corretto di lanciare il programma (TARGET, START_PORT, END_PORT)
 
 ``` bash 
@@ -41,10 +48,6 @@ Questo controllo permette di bloccare l'esecuzione dello script nel caso in cui 
 
 ---
 
-``` set -uo pipefail ```
-1. set -u permette di valutare se manca un argomento allo script eseguito
-2. set -o pipefail fa fallire la pipe se uno qualsiasi dei suoi comandi non dà codice d'uscita uguale a zero
-
 Abbiamo tre argomenti da passare allo script ossia l'indirizzo IP/host target, la prima porta del range e l'ultima porta, assegnando ad ogni variabile in questione la sua corrispettiva variabile posizionale
 
 ``` bash
@@ -69,6 +72,22 @@ fi
 ```
 
 # Terzo controllo
+
+Effettuiamo un ping sul TARGET per capire se è raggiungibile o meno, altrimenti non effettuiamo la scansione delle porte
+
+- c 1 -> un solo pacchetto ICMP inviato
+- W 1 -> indica il tempo massimo di attesa della risposta (1 secondo) 
+
+
+``` bash
+if ! ping -c 1 -W 1 "$TARGET" &>/dev/null; then
+    echo "Errore: il target $TARGET non è raggiungibile"
+    exit 1
+fi
+```
+
+
+# Quarto controllo
 
 In questo secondo controllo, se la porta iniziale e quella finale, non presentano cifre (una o più), ma altri caratteri, viene notificato di inserirle
 
@@ -97,7 +116,7 @@ if ! [[ "$START_PORT" =~ ^[1-9][0-9]*$ && "$END_PORT" =~ ^[1-9][0-9]*$ ]]; then
 fi
 ```
 
-# Quarto controllo
+# Quinto controllo
 
 Se le porte non entrano nel range da 1 a 65535 (16 bit - header pacchetto TCP), viene notificato l'errore
 
@@ -108,7 +127,7 @@ if (( START_PORT < 1 || END_PORT > 65535 )); then
 fi
 ```
 
-# Quinto controllo
+# Sesto controllo
 
 Se la porta iniziale è maggiore di quella finale (nel range considerato), viene notificato un errore
 
@@ -142,6 +161,7 @@ done | xargs -P 50 -I {} bash -c '
 - ```&> /dev/null``` scarta sia l'output che i messaggi di errore di **nc**, così il risultato finale resta pulito
 - Nella parte finale del codice, vengono passati i parametri per eseguire NetCat. _ = $0, $TARGET=$1 e {} è il placeholder delle porte
 - Lo script stampa soltanto le porte aperte, in base al codice di uscita di **nc** (0 = connessione riuscita)
+- Utilizzare parametro -G 1 al posto di -w 1 per inserire il timeout su MacOS 
 
 # Output finale
 
