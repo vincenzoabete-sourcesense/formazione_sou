@@ -39,6 +39,8 @@ fi
 Questo controllo permette di bloccare l'esecuzione dello script nel caso in cui non vengano passati esattamente 3 argomenti. <br>
 ```$#``` infatti prende il numero degli argomenti passati allo script
 
+---
+
 ``` set -uo pipefail ```
 1. set -u permette di valutare se manca un argomento allo script eseguito
 2. set -o pipefail fa fallire la pipe se uno qualsiasi dei suoi comandi non dà codice d'uscita uguale a zero
@@ -135,7 +137,7 @@ done | xargs -P 50 -I {} bash -c '
 - Vengono fatti partire 50 processi in parallelo mediante il parametro -P
 - bash -c '<codice>' permette di aprire una shell, eseguendo il codice all'interno degli apici
 - ```nc -w 1``` tenta una connessione TCP verso la porta, con un timeout di un secondo: se la connessione non riesce entro quel tempo, il tentativo viene abbandonato
-- ```&> /dev/null``` scarta sia l'output sia i messaggi di errore di **nc**, così il risultato finale resta pulito
+- ```&> /dev/null``` scarta sia l'output che i messaggi di errore di **nc**, così il risultato finale resta pulito
 - Nella parte finale del codice, vengono passati i parametri per eseguire NetCat. _ = $0, $TARGET=$1 e {} è il placeholder delle porte
 - Lo script stampa soltanto le porte aperte, in base al codice di uscita di **nc** (0 = connessione riuscita)
 
