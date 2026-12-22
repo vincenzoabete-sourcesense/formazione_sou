@@ -1,9 +1,9 @@
  # Esercizio 1
 
-TRACCIA <br>
+# TRACCIA <br>
 Simulare un merge conflict tra due branch. Dare evidenza dall'intera sessione Git, l'errore riscontrato e risoluzione del conflitto.
 
-SVOLGIMENTO
+# SVOLGIMENTO
 
 In questo esercizio, abbiamo creato un file animali.txt in main e contestualmente, abbiamo creato due branch che andavano a modificare il contenuto del sopracitato file.
 
