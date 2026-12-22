@@ -74,7 +74,7 @@ END_PORT=$3
 # $1 è IP/Host target, $2 è porta
 # _ = $0, $IP/Host target=$1, {}= qui c'è il numero della porta
 # Per far girare il programma su MacOS, utilizzare parametro -G 1
-# Per far girare il programma su MacOS, utilizzare parametro -w 1
+# Per far girare il programma su Linux, utilizzare parametro -w 1
 
 for (( p=START_PORT; p<=END_PORT; p++ )); do
     echo "$p"
