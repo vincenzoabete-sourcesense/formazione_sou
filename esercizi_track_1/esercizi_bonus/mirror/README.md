@@ -4,7 +4,7 @@
 
 Creare due repository e fare mirroring tra i due, in modo che il secondo repository sia un clone del primo
 
-# SVOLGINENTO
+# SVOLGIMENTO
 L’obiettivo dell’esercizio è creare un repository A, un repository B e un repository bare che fa da intermediario tra i due per lo scambio di dati e l’effettivo mirroring.
 
 Abbiamo configurato il primo repository 
