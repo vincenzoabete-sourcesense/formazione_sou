@@ -1,4 +1,4 @@
- # Esercizio mirroring 
+ # ESERCIZIO MIRRORING
 
 # TRACCIA 
 
