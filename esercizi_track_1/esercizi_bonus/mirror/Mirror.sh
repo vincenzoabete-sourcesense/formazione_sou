@@ -34,3 +34,41 @@ cd Repo-1.git
 git remote add backup https://github.com/vincenzoabete25/Repo-2
 
 git push --mirror backup
+
+
+# Creo un conflitto
+
+cd Repo-1
+
+echo "Il mio animale preferito è il cane " > animali.txt
+
+git add .
+
+git commit -m " Modifica file animali" 
+
+git push
+
+git clone https://github.com/vincenzoabete25/Repo-2
+
+cd Repo-2
+
+echo "Il mio animale preferito è il leone " > animali.txt
+
+git remote add repo1 https://github.com/vincenzoabete25/Repo-1
+
+git fetch repo1
+
+git switch -c conflitto origin/main
+
+# Genero conflitto 
+git merge repo1/main
+
+vi animali.txt # Il mio animale preferito è il cane
+
+git add .
+
+git commit -m "Risolto il conflitto"
+
+git push origin conflitto:main
+
+
