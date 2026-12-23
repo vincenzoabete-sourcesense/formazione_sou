@@ -43,15 +43,7 @@ git push --mirror backup
 
 Si poteva anche creare il repository bare ed effettuare il mirroring con l’URL del secondo repository, evitando l’aggiunta del remoto.
 
----
 
-# Generazione conflitto
-
-- Abbiamo successivamente modificato da entrambi i repository il file animali.txt. 
-- Creato un repository remoto repo1 
-- Creato un branch conflitto e provato a fare merge
-- Si genera un conflitto in quanto ci sono due modifiche allo stesso file.
-- Andando a prendere una decisione univoca si risolve il conflitto
 
 
 
