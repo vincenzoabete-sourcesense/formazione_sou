@@ -96,6 +96,7 @@ done
 ``` 
 
 - Ferma ed elimina il container un nodo alla volta, per poi far partire il successivo
+- La funzione date ci permette di stampare anche l'orario per visualizzare il ping-pong ogni 60 secondi
 
 ``` bash
 echo "Migrazione NODE 1 -> NODE 2" 
