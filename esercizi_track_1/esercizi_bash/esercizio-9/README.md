@@ -7,6 +7,8 @@ PORTSCANNER: Supponiamo di avere 2 VM sul vostro laptop che riescano a "vedersi"
 
 # Svolgimento
 
+Questo esercizio esegue la scansione delle porte adottando 50 processi che lavorano in parallelo per rendere lo script più veloce nell'esecuzione
+
 
 ``` set -uo pipefail ```
 1. set -u permette di valutare se manca un argomento allo script eseguito
