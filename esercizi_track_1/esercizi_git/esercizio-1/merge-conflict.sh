@@ -1,6 +1,6 @@
 cd Repository
 
-# Craere il file iniziale su main
+# Creare il file iniziale su main
 
 echo "Il mio animale preferito è il gatto" > animali.txt
 
