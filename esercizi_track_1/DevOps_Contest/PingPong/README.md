@@ -49,8 +49,9 @@ CONTAINER="echo-server"
 
 
 ``` bash
-echo "AVVIO INIZIALE DEL PRIMO CONTAINER SU NODE1"
-sudo docker run -d --name $CONTAINER -p 8080:80 $IMAGE
+echo "[$(date '+%H:%M:%S')] AVVIO INIZIALE DEL PRIMO CONTAINER SU NODE1"
+
+vagrant ssh $NODE1 -c "sudo docker run -d --name $CONTAINER -p 8080:80 $IMAGE"
 ``` 
 
 - docker run -d: il container viene avviato e viene fatto girare in background
@@ -63,29 +64,33 @@ Per poter creare il ping pong, viene eseguito un ciclo while infinito che aspett
 ``` bash
 while true; do
 
-    #aspetta 60 secondi
-    sleep 60 
+    # Aspetta 60 secondi
+    sleep 60
 
     # Messaggio output
-    echo "Migrazione NODE 1 -> NODE 2" 
+    echo "[$(date '+%H:%M:%S')] Migrazione NODE1 -> NODE2"
 
-    # Ferma e cancella il container da node 1 
-    vagrant ssh $NODE1 -c "sudo docker rm -f $CONTAINER" 
+    # Ferma e cancella il container da node 1
+    vagrant ssh $NODE1 -c "sudo docker rm -f $CONTAINER"
 
-    # Eseguo il container presente in node2 con lo stesso comando usato prima
-    vagrant ssh $NODE2 -c "sudo docker run -d --name $CONTAINER -p 8080:80 $IMAGE" 
+    # Avvia il container su node 2
+    vagrant ssh $NODE2 -c "sudo docker run -d --name $CONTAINER -p 8080:80 $IMAGE"
 
-    #Aspetta 60 secondi
-    sleep 60 
+    echo "[$(date '+%H:%M:%S')] CONTAINER ATTIVO SU NODE2"
 
-    # Stampa output nuovo 
-    echo "Migrazione NODE 2 -> NODE 1" 
+    # Aspetta 60 secondi
+    sleep 60
+
+    # Stampa output nuovo
+    echo "[$(date '+%H:%M:%S')] Migrazione NODE2 -> NODE1"
 
     # Ferma ed elimina container nella seconda VM
-    vagrant ssh $NODE2 -c "sudo docker rm -f $CONTAINER" 
+    vagrant ssh $NODE2 -c "sudo docker rm -f $CONTAINER"
 
-    # Fai ripartire Nodo 1, prima VM con container per ripartire da capo
-    vagrant ssh $NODE1 -c "sudo docker run -d --name $CONTAINER -p 8080:80 $IMAGE" 
+    # Riavvia il container su node 1
+    vagrant ssh $NODE1 -c "sudo docker run -d --name $CONTAINER -p 8080:80 $IMAGE"
+
+    echo "[$(date '+%H:%M:%S')] CONTAINER ATTIVO SU NODE1"
 
 done
 ``` 
@@ -103,15 +108,18 @@ vagrant ssh $NODE2 -c "sudo docker run -d --name $CONTAINER -p 8080:80 $IMAGE"
 OUTPUT
 
 ``` bash
-AVVIO INIZIALE DEL PRIMO CONTAINER SU NODE1
-2259ffe0493ebbe63fe8d9e9ed9b2a8debc8d75ffec99a60b20e27d8f7b03a28
-Migrazione NODE 1 -> NODE 2
+[14:23:23] AVVIO INIZIALE DEL PRIMO CONTAINER SU NODE1
+8313a61a9c34361bbe22e89fef326e8415bc63ca79401c96344bfe5b8b100fa8
+[14:24:26] Migrazione NODE1 -> NODE2
 echo-server
-bb67b31077e7c50556324cd42b530c13d985f9abfc92b9d59243170d3f9a784e
-Migrazione NODE 2 -> NODE 1
+8e7d8da12083450fa9d980c2fab17ee373f6925753a68e7b44fd58f8f1e64427
+[14:24:34] CONTAINER ATTIVO SU NODE2
+[14:25:34] Migrazione NODE2 -> NODE1
 echo-server
-623ed81e5dfd7a6c12a77f4e21fc615a47ba5b0d9e43e211ea4aea9aef1a9eb0
-Migrazione NODE 1 -> NODE 2
+7e67931af18dd50bb23643104c26816081fd97b5f64b2376d19b314c4a5f8e4d
+[14:25:40] CONTAINER ATTIVO SU NODE1
+[14:26:40] Migrazione NODE1 -> NODE2
 echo-server
-675b072acef6251c78dc32b85deca6c1b284122de4542e2954014dc03ffbd0e7
+2b2812c626ecefec7285635e76a616240999a7cb88acf4642dfdd6cc5dfe9353
+[14:26:45] CONTAINER ATTIVO SU NODE2
 ```
