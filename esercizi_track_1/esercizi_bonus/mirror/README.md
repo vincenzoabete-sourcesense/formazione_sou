@@ -48,6 +48,11 @@ Si poteva anche creare il repository bare ed effettuare il mirroring con l’URL
 - Vado a modificare il file animali.txt sia dal primo repo che dal secondo
 - Aggiungo il remoto sul primo repository ``` git remote add backup https://github.com/vincenzoabete25/Repo-2 ```
 - Eseguo la merge ed ottengo il conflitto
+
+``` bash
+git merge backup/main #Messaggio di conflitto perchè due modifiche diverse allo stesso file
+
+```
 - Vado a risolvere il conflitto prendendo una scelta univoca "Il mio animale preferito è il cane"
 
 
