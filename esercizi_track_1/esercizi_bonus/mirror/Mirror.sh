@@ -66,7 +66,7 @@ git remote add backup https://github.com/vincenzoabete25/Repo-2
 
 git fetch backup
 
-git merge backup/main
+git merge backup/main #Messaggio di conflitto perchè due modifichw diverse allo stesso file
 
 vi animali.txt  # Il mio animale preferito è il cane
 
