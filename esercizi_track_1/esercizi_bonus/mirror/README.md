@@ -43,6 +43,12 @@ git push --mirror backup
 
 Si poteva anche creare il repository bare ed effettuare il mirroring con l’URL del secondo repository, evitando l’aggiunta del remoto.
 
+# Conflitto
+
+- Vado a modificare il file animali.txt sia dal primo repo che dal secondo
+- Aggiungo il remoto sul primo repository ``` git remote add backup https://github.com/vincenzoabete25/Repo-2 ```
+- Eseguo la merge ed ottengo il conflitto
+- Vado a risolvere il conflitto prendendo una scelta univoca "Il mio animale preferito è il cane"
 
 
 
