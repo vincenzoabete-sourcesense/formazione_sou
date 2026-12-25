@@ -71,7 +71,7 @@ hint: (e.g., 'git pull ...') before pushing again.
 hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 ```
 
-``` git push --force backup main ``` invia sul remoto le modifiche in locale
+``` git push --force backup main ``` invia sul remoto le modifiche fatte in locale
 
 
 
