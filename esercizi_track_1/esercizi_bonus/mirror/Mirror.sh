@@ -62,16 +62,14 @@ git push
 
 cd ..
 
+cd Repo-1
+
 git remote add backup https://github.com/vincenzoabete25/Repo-2
 
 git fetch backup
 
 git merge backup/main #Messaggio di conflitto perchè due modifiche diverse allo stesso file
 
-vi animali.txt  # Il mio animale preferito è il cane
+git merge --abort
 
-git add .
-
-git commit -m " Risolto il conflitto"
-
-git push
+git push --force backup main
