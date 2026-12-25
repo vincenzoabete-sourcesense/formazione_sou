@@ -53,8 +53,10 @@ Si poteva anche creare il repository bare ed effettuare il mirroring con l’URL
 git merge backup/main #Messaggio di conflitto perchè due modifiche diverse allo stesso file
 
 ```
-- Vado a risolvere il conflitto prendendo una scelta univoca "Il mio animale preferito è il cane"
+- Vado a risolvere il conflitto abortendo il merge ``` git merge --abort ```
+- Forzo il comando di push per mantenere la modifica fatta sul primo repo ``` git push --force backup main ```
 
+E' possibile forzare il comando git push anche nel momento in cui viene modificato il remoto, e il repo locale resta indietro di un passo, in questo modo si possono inviare le modifiche che si vogliono apportare.
 
 
 
