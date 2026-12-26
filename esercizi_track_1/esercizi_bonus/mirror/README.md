@@ -66,7 +66,7 @@ To https://github.com/vincenzoabete25/Repo-1
 error: failed to push some refs to 'https://github.com/vincenzoabete25/Repo-1'
 ```
 
-- Fare pull successivamente non risolve il problema
+Fare pull successivamente non risolve il problema
 
 ``` bash
 
